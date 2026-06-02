@@ -28,8 +28,10 @@ DEFAULT_OUTPUT_DIR = ROOT / "output"
 
 LAYER_SETORES = "pol_soc_ctbp_20260520"
 LAYER_LOCALIDADES = "pnt_loc_loc_br_20251119"
-LAYER_MANCHA = "mancha_urbana_populacao"
-LAYER_PONTOS = "localidades_populacao_urbana"
+LAYER_MANCHA = "pol_soc_ufp_20260602"
+LAYER_PONTOS = "pnt_soc_upl_20260602"
+FILE_MANCHA = "pol_soc_ufp_20260602.gpkg"
+FILE_PONTOS = "pnt_soc_upl_20260602.gpkg"
 
 REQUIRED_SETORES = {
     "geom",
@@ -177,8 +179,8 @@ def build_outputs(args: argparse.Namespace) -> None:
     setores = args.setores.absolute()
     localidades = args.localidades.absolute()
     output_dir = args.output_dir.absolute()
-    mancha_output = output_dir / "mancha_urbana_populacao.gpkg"
-    pontos_output = output_dir / "localidades_populacao_urbana.gpkg"
+    mancha_output = output_dir / FILE_MANCHA
+    pontos_output = output_dir / FILE_PONTOS
 
     require_file(setores, "GeoPackage de setores")
     require_file(localidades, "GeoPackage de localidades")
@@ -274,8 +276,8 @@ JOIN {LAYER_MANCHA} m
 
     suffix = uuid.uuid4().hex
     combined = output_dir / f".processamento_{suffix}.gpkg"
-    staged_mancha = output_dir / f".mancha_urbana_populacao_{suffix}.gpkg"
-    staged_pontos = output_dir / f".localidades_populacao_urbana_{suffix}.gpkg"
+    staged_mancha = output_dir / f".pol_soc_ufp_20260602_{suffix}.gpkg"
+    staged_pontos = output_dir / f".pnt_soc_upl_20260602_{suffix}.gpkg"
     temporary_files = [combined, staged_mancha, staged_pontos]
     try:
         run(

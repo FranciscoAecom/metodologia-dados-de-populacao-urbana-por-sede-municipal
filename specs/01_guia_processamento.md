@@ -4,8 +4,8 @@
 
 Este processamento cria dois arquivos geograficos simples de usar:
 
-1. `mancha_urbana_populacao.gpkg`: mostra a area urbana da sede de cada municipio como poligono.
-2. `localidades_populacao_urbana.gpkg`: mostra a sede de cada municipio como ponto oficial do IBGE.
+1. `pol_soc_ufp_20260602.gpkg`: mostra a area urbana da sede de cada municipio como poligono.
+2. `pnt_soc_upl_20260602.gpkg`: mostra a sede de cada municipio como ponto oficial do IBGE.
 
 Os dois arquivos carregam a populacao urbana residente calculada a partir dos setores censitarios.
 
@@ -13,8 +13,8 @@ Os dois arquivos carregam a populacao urbana residente calculada a partir dos se
 
 ```text
 output/
-  localidades_populacao_urbana.gpkg
-  mancha_urbana_populacao.gpkg
+  pnt_soc_upl_20260602.gpkg
+  pol_soc_ufp_20260602.gpkg
 scripts/
   gerar_manchas_localidades.py
   validar_saidas.py
@@ -91,7 +91,7 @@ sdb_cd_mun
 
 Ao mesmo tempo, a populacao de cada setor foi somada. O resultado foi gravado em:
 
-`mancha_urbana_populacao.gpkg`
+`pol_soc_ufp_20260602.gpkg`
 
 Cada registro desse arquivo corresponde a um municipio e possui:
 
@@ -141,13 +141,13 @@ sdb_cd_mun
 
 O resultado foi gravado em:
 
-`localidades_populacao_urbana.gpkg`
+`pnt_soc_upl_20260602.gpkg`
 
 Cada ponto possui a populacao urbana calculada para sua respectiva sede.
 
 ## Resultados finais
 
-### `mancha_urbana_populacao.gpkg`
+### `pol_soc_ufp_20260602.gpkg`
 
 - Tipo de geometria: multipoligono.
 - Quantidade de municipios: `5.566`.
@@ -155,7 +155,7 @@ Cada ponto possui a populacao urbana calculada para sua respectiva sede.
 - Populacao urbana total somada: `148.874.396`.
 - Geometrias invalidas: `0`.
 
-### `localidades_populacao_urbana.gpkg`
+### `pnt_soc_upl_20260602.gpkg`
 
 - Tipo de geometria: ponto.
 - Quantidade de municipios: `5.566`.

@@ -11,8 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).absolute().parents[1]
 DEFAULT_OUTPUT_DIR = ROOT / "output"
-LAYER_MANCHA = "mancha_urbana_populacao"
-LAYER_PONTOS = "localidades_populacao_urbana"
+LAYER_MANCHA = "pol_soc_ufp_20260602"
+LAYER_PONTOS = "pnt_soc_upl_20260602"
+FILE_MANCHA = "pol_soc_ufp_20260602.gpkg"
+FILE_PONTOS = "pnt_soc_upl_20260602.gpkg"
 
 EXPECTED_MANCHA_FIELDS = {
     "geom",
@@ -127,8 +129,8 @@ def main() -> int:
     try:
         # Preserve mapped drive letters for consistency with the generator.
         output_dir = parse_args().output_dir.absolute()
-        mancha_path = output_dir / "mancha_urbana_populacao.gpkg"
-        pontos_path = output_dir / "localidades_populacao_urbana.gpkg"
+        mancha_path = output_dir / FILE_MANCHA
+        pontos_path = output_dir / FILE_PONTOS
 
         mancha = read_sqlite_summary(mancha_path, LAYER_MANCHA, EXPECTED_MANCHA_FIELDS)
         pontos = read_sqlite_summary(pontos_path, LAYER_PONTOS, EXPECTED_PONTOS_FIELDS)

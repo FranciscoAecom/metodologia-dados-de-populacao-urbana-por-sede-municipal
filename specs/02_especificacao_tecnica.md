@@ -6,17 +6,19 @@ Esta especificacao descreve a geracao de dois GeoPackages independentes:
 
 | Arquivo | Camada interna | Geometria |
 | --- | --- | --- |
-| `mancha_urbana_populacao.gpkg` | `mancha_urbana_populacao` | `MULTIPOLYGON` |
-| `localidades_populacao_urbana.gpkg` | `localidades_populacao_urbana` | `POINT` |
+| `pol_soc_ufp_20260602.gpkg` | `pol_soc_ufp_20260602` | `MULTIPOLYGON` |
+| `pnt_soc_upl_20260602.gpkg` | `pnt_soc_upl_20260602` | `POINT` |
 
 Sistema de referencia espacial: `EPSG:4326`.
+
+O nome interno de cada camada corresponde ao nome do respectivo arquivo sem a extensao `.gpkg`.
 
 ## Organizacao do repositorio
 
 ```text
 output/
-  localidades_populacao_urbana.gpkg
-  mancha_urbana_populacao.gpkg
+  pnt_soc_upl_20260602.gpkg
+  pol_soc_ufp_20260602.gpkg
 scripts/
   gerar_manchas_localidades.py
   validar_saidas.py
